@@ -45,9 +45,11 @@ while yellow != True:
 
     if in1 == 1 and in2 != Color.YELLOW:
         ???
+        Übergang()
     
     elif in1 == 0 and in2 != Color.YELLOW:
         ???
+        Übergang()
 
     elif in2 == Color.YELLOW:
         yellow = True
