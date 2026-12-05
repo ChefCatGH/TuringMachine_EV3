@@ -26,7 +26,7 @@ def Übergang():
     wait = False
 
     MotorBand.run(speed = -300)
-    wait(350)
+    wait(250)
     while wait != True:
         if DistanceSensor.distance() < 100:
             MotorBand.stop()
@@ -35,21 +35,23 @@ def Übergang():
 yellow = False
 
 while yellow != True:
-    if DistanceSensor.distance == 10:
+    if DistanceSensor.distance > 4:
         in1 = 0
     
-    elif DistanceSensor.distance == 15:
+    elif DistanceSensor.distance < 4:
         in1 = 1
 
     in2 = ColorSensor.color()
 
-    if in1 == 1 and in2 != Color.YELLOW:
-        ???
+    if in1 == 1 and in2 != Color.WHITE:
+        MotorHead.runAngle(20,-25)
         Übergang()
     
-    elif in1 == 0 and in2 != Color.YELLOW:
-        ???
+    elif in1 == 0 and in2 != Color.WHITE:
+        MotorHead.runAngle(20,46)
         Übergang()
 
-    elif in2 == Color.YELLOW:
+    elif in2 == Color.WHITE:
         yellow = True
+
+MotorBand.runtarget(100,0)

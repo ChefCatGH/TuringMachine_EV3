@@ -21,15 +21,28 @@ MotorBand = Motor(Port.B)
 
 # Write your program here.
 ev3.speaker.beep()
-
 def Übergang():
-    warten = False
+    fertig = False
 
-    MotorBand.run(speed = -300)
-    wait(350)
-    while warten != True:
+    MotorBand.run(-300)
+    wait(250)
+    while not fertig:
         if AbstandSensor.distance() < 100:
             MotorBand.stop()
-            warten = True
-
+            fertig = True
 Übergang()
+wait(1000)
+MotorBand.run_target(100,0)
+#MotorBand.run_angle(50,-90)
+#MotorBand.run_angle(50,90)
+
+#distance = AbstandSensor.distance()
+#print(distance)
+#MotorKopf.run_angle(20,70)
+#MotorKopf.run_target(20,0)
+#distance = AbstandSensor.distance()
+#print(distance)
+#MotorKopf.run_angle(20,-30)
+#MotorKopf.run_target(20,0)
+#distance = AbstandSensor.distance()
+#print(distance)
