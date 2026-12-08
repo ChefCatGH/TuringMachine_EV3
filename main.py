@@ -20,7 +20,7 @@ MotorHead = Motor(Port.A)
 MotorBand = Motor(Port.B)
 
 # Write your program here.
-#ev3.speaker.beep()
+ev3.speaker.beep()
 invertieren.run(ev3, ColorSensor, DistanceSensor, MotorHead, MotorBand)
 
 #print(FarbSensor.color())
