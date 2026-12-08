@@ -20,38 +20,43 @@ MotorHead = Motor(Port.A)
 MotorBand = Motor(Port.B)
 
 # Write your program here.
-ev3.speaker.beep()
+#ev3.speaker.beep()
 
 def Übergang():
-    wait = False
+    ready = False
 
     MotorBand.run(speed = -300)
-    wait(250)
-    while wait != True:
+    wait(300)
+    while ready != True:
         if DistanceSensor.distance() < 100:
             MotorBand.stop()
-            wait = True
+            ready = True
+            
+def run(ev3, ColorSensor, DistanceSensor, MotorHead, MotorBand):
+    white = False
 
-yellow = False
-
-while yellow != True:
-    if DistanceSensor.distance > 4:
-        in1 = 0
+    while white != True:
+        if DistanceSensor.distance() > 41:
+            in1 = 0
     
-    elif DistanceSensor.distance < 4:
-        in1 = 1
+        elif DistanceSensor.distance() <= 41:
+            in1 = 1
 
-    in2 = ColorSensor.color()
+        in2 = ColorSensor.color()
+        print(DistanceSensor.distance())
+        print(in2)
 
-    if in1 == 1 and in2 != Color.WHITE:
-        MotorHead.runAngle(20,-25)
-        Übergang()
+        if in1 == 1 and in2 != Color.WHITE:
+            MotorHead.run_angle(20,-50)
+            MotorHead.run_target(20,0)
+            Übergang()
     
-    elif in1 == 0 and in2 != Color.WHITE:
-        MotorHead.runAngle(20,46)
-        Übergang()
+        elif in1 == 0 and in2 != Color.WHITE:
+            MotorHead.run_angle(20,40)
+            MotorHead.run_target(20,0)
+            Übergang()
 
-    elif in2 == Color.WHITE:
-        yellow = True
+        elif in2 == Color.WHITE:
+            white = True
 
-MotorBand.runtarget(100,0)
+    MotorBand.run_target(100,0)

@@ -6,7 +6,7 @@ from pybricks.parameters import Port, Stop, Direction, Button, Color
 from pybricks.tools import wait, StopWatch, DataLog
 from pybricks.robotics import DriveBase
 from pybricks.media.ev3dev import SoundFile, ImageFile
-
+import invertieren
 
 # This program requires LEGO EV3 MicroPython v2.0 or higher.
 # Click "Open user guide" on the EV3 extension tab for more information.
@@ -14,14 +14,18 @@ from pybricks.media.ev3dev import SoundFile, ImageFile
 
 # Create your objects here.
 ev3 = EV3Brick()
-FarbSensor = ColorSensor(Port.S1)
-AbstandSensor = UltrasonicSensor(Port.S2)
-MotorKopf = Motor(Port.A)
+ColorSensor = ColorSensor(Port.S1)
+DistanceSensor = UltrasonicSensor(Port.S2)
+MotorHead = Motor(Port.A)
 MotorBand = Motor(Port.B)
 
 # Write your program here.
-ev3.speaker.beep()
-def Übergang():
+#ev3.speaker.beep()
+invertieren.run(ev3, ColorSensor, DistanceSensor, MotorHead, MotorBand)
+
+#print(FarbSensor.color())
+
+"""def Übergang():
     fertig = False
 
     MotorBand.run(-300)
@@ -45,4 +49,4 @@ MotorBand.run_target(100,0)
 #MotorKopf.run_angle(20,-30)
 #MotorKopf.run_target(20,0)
 #distance = AbstandSensor.distance()
-#print(distance)
+#print(distance)"""
