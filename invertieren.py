@@ -20,7 +20,7 @@ MotorHead = Motor(Port.A)
 MotorBand = Motor(Port.B)
 
 # Write your program here.
-#ev3.speaker.beep()
+ev3.speaker.beep()
 
 def Übergang():
     ready = False
@@ -31,7 +31,7 @@ def Übergang():
         if DistanceSensor.distance() < 100:
             MotorBand.stop()
             ready = True
-            
+
 def run(ev3, ColorSensor, DistanceSensor, MotorHead, MotorBand):
     white = False
 
