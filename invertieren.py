@@ -15,7 +15,6 @@ from pybricks.media.ev3dev import SoundFile, ImageFile
 # Create your objects here.
 
 # Write your program here.
-ev3.speaker.beep()
 
 def transition(ev3, ColorSensor, DistanceSensor, MotorHead, MotorBand):
     ready = False
