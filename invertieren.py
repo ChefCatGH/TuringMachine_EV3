@@ -13,50 +13,49 @@ from pybricks.media.ev3dev import SoundFile, ImageFile
 
 
 # Create your objects here.
-ev3 = EV3Brick()
-ColorSensor = ColorSensor(Port.S1)
-DistanceSensor = UltrasonicSensor(Port.S2)
-MotorHead = Motor(Port.A)
-MotorBand = Motor(Port.B)
 
 # Write your program here.
-#ev3.speaker.beep()
 
-def Übergang():
+def transition(ev3, ColorSensor, DistanceSensor, MotorHead, MotorBand):
     ready = False
 
     MotorBand.run(speed = -300)
-    wait(300)
+    wait(260)
     while ready != True:
         if DistanceSensor.distance() < 100:
             MotorBand.stop()
             ready = True
-            
-def run(ev3, ColorSensor, DistanceSensor, MotorHead, MotorBand):
-    white = False
 
-    while white != True:
-        if DistanceSensor.distance() > 41:
+def run(ev3, ColorSensor, DistanceSensor, MotorHead, MotorBand):
+    ev3.speaker.beep()
+    white = False
+    ev3.screen.load_image("q0.png")
+
+    while not white:
+
+        if DistanceSensor.distance() > 35:
             in1 = 0
     
-        elif DistanceSensor.distance() <= 41:
+        elif DistanceSensor.distance() <= 35:
             in1 = 1
 
         in2 = ColorSensor.color()
-        print(DistanceSensor.distance())
-        print(in2)
 
+        
         if in1 == 1 and in2 != Color.WHITE:
-            MotorHead.run_angle(20,-50)
+            MotorHead.run_angle(20,-60) 
             MotorHead.run_target(20,0)
-            Übergang()
+            ev3.screen.load_image("q0.png")
+            transition(ev3, ColorSensor, DistanceSensor, MotorHead, MotorBand)
     
         elif in1 == 0 and in2 != Color.WHITE:
-            MotorHead.run_angle(20,40)
+            MotorHead.run_angle(20,55)
             MotorHead.run_target(20,0)
-            Übergang()
+            ev3.screen.load_image("q0.png")
+            transition(ev3, ColorSensor, DistanceSensor, MotorHead, MotorBand)
 
         elif in2 == Color.WHITE:
             white = True
+            ev3.screen.load_image("q1.png")
 
     MotorBand.run_target(100,0)

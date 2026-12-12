@@ -20,33 +20,7 @@ MotorHead = Motor(Port.A)
 MotorBand = Motor(Port.B)
 
 # Write your program here.
-#ev3.speaker.beep()
+ev3.speaker.beep()
 invertieren.run(ev3, ColorSensor, DistanceSensor, MotorHead, MotorBand)
-
-#print(FarbSensor.color())
-
-"""def Übergang():
-    fertig = False
-
-    MotorBand.run(-300)
-    wait(250)
-    while not fertig:
-        if AbstandSensor.distance() < 100:
-            MotorBand.stop()
-            fertig = True
-Übergang()
-wait(1000)
-MotorBand.run_target(100,0)
-#MotorBand.run_angle(50,-90)
-#MotorBand.run_angle(50,90)
-
-#distance = AbstandSensor.distance()
-#print(distance)
-#MotorKopf.run_angle(20,70)
-#MotorKopf.run_target(20,0)
-#distance = AbstandSensor.distance()
-#print(distance)
-#MotorKopf.run_angle(20,-30)
-#MotorKopf.run_target(20,0)
-#distance = AbstandSensor.distance()
-#print(distance)"""
+while Button.CENTER not in ev3.buttons.pressed():
+    wait(1)
